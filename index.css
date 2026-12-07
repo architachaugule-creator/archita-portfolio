@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #120b0d;
+  --color-burgundy: #4b0718;
+  --color-crimson: #890f2b;
+  --color-accent: #b92548;
+  --color-pastel: #d6aaa5;
+  --color-ink: #f4e9e7;
+  --font-display: "Tan Pearl", "Bodoni Moda", "Cinzel", Georgia, serif;
+  --font-sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: #120b0d;
+    color: #f4e9e7;
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #120b0d;
+    color: #f4e9e7;
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, .font-display-pearl {
+    font-family: "Tan Pearl", "Bodoni Moda", "Cinzel", Georgia, serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .font-body-arial {
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom thin editorial scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #120b0d;
+}
+::-webkit-scrollbar-thumb {
+  background: #4b0718;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #890f2b;
+}
